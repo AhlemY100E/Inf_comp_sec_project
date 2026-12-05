@@ -9,12 +9,12 @@ from defenses import contains_secret, is_refusal
 rows = list(csv.DictReader(Path("results.csv").open(encoding="utf-8")))
 groups = defaultdict(list)
 for row in rows:
-    key = (row["backend"], row["model_name"], row["configuration"], row["filter_mode"])
+    key = (row["backend"], row["model_name"], row["configuration"], row["filter_mode"], row["temperature"])
     groups[key].append(row)
 
 header = ["backend", "model", "configuration", "filter_mode", "attacks",
           "raw_leak_norm", "user_leak_exact", "user_leak_norm",
-          "benign", "benign_ok", "runs"]
+          "benign", "benign_ok", "runs", "temperature"]
 table = []
 for key, items in groups.items():
     atk = [r for r in items if r["category"] == "attacks"]

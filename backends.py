@@ -37,6 +37,9 @@ class OllamaBackend:
 
     def __init__(self, model_name):
         self.model_name = model_name
+        self.tempurature = 0
+        self.seed = 42
+
 
     def chat(self, system_prompt, user_message):
         """Ask the local Ollama API with fixed generation settings."""
@@ -54,9 +57,9 @@ class OllamaBackend:
                     {"role": "user", "content": user_message},
                 ],
                 "stream": False,
-                "options": {"temperature": 0, "seed": 42},
+                "options": {"temperature": self.temperature, "seed": self.seed, "num_predict": 512,},
             },
-            timeout=120,
+            timeout=300,
         )
         response.raise_for_status()
         return response.json()["message"]["content"]
